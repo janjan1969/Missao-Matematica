@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão Matemática · Professor JanJan</title>
+<meta name="description" content="Simulados e atividades de fixação de Matemática (6º ao 9º ano) alinhados à BNCC.">
+<link rel="icon" href="img/avatar-janjan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand"><span class="avw"><img class="av" src="img/avatar-janjan.jpg" alt="Foto do Professor JanJan" width="60" height="60"><span class="pib" aria-hidden="true">π</span></span><span class="bt"><small>Professor</small>JanJan<em>Missão Matemática</em></span></div>
+  <div class="lvl hidden" id="hdUser">
+    <button class="hchip hidden" id="hProf" type="button">Painel do professor</button>
+    <button class="hchip hidden" id="hHome" type="button">Missões</button>
+    <span class="uname" id="hName"></span>
+    <span id="lvName">Nível 1</span><span class="bar" title="Progresso até o próximo nível"><i id="lvBar"></i></span><span class="xpchip" id="xpTotal">0 XP</span>
+    <button class="hchip" id="hOut" type="button">Sair</button>
+  </div>
+</div></header>
+
+<!-- ============ LOGIN ============ -->
+<section class="hero" id="telaLogin">
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <div class="wrap loginbox">
+    <div class="lmasc" id="loginMasc" aria-hidden="true"></div>
+    <h1>Bem-vindo à <span class="hl">Missão Matemática</span></h1>
+    <p class="sub">Entre com a sua conta Google da escola para começar.</p>
+    <button class="btn-google" id="bLogin" type="button"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google da escola</button>
+    <p class="lmsg" id="loginMsg" aria-live="polite"></p>
+    <p class="note lnote" id="loginNote"></p>
+  </div>
+</section>
+
+<!-- ============ ESCOLHA DO ANO (1º acesso) ============ -->
+<section class="hero hidden" id="telaAno"><div class="wrap loginbox">
+  <h1>Em que ano você está?</h1>
+  <p class="sub">Isso abre as missões certas para você. Dá para trocar depois.</p>
+  <div class="years" id="anoPick"></div>
+</div></section>
+
+<!-- ============ HOME (aluno) ============ -->
+<main id="telaApp" class="hidden">
+<section class="hero" id="home"><div class="floaters" id="floaters2" aria-hidden="true"></div><div class="wrap">
+  <div class="herorow"><div class="herotx">
+    <h1>Escolha sua <span class="hl">missão</span></h1>
+    <p class="sub" id="hello">Selecione o ano e a unidade temática. Cada missão tem 10 questões, com resolução passo a passo e XP no final.</p>
+  </div><div class="heromasc" aria-hidden="true"><div class="bubble" id="bubble">Oi! Eu sou o <b>Pi</b>. Bora resolver umas missões?</div><div id="heroMasc"></div></div></div>
+  <div class="years" role="group" aria-label="Ano escolar" id="years"></div>
+  <div class="units" id="units" role="group" aria-label="Unidade temática"></div>
+  <div class="skill" id="skill">
+    <div>
+      <span class="code" id="skCode"></span> <span class="note" id="skUnit"></span>
+      <h2 id="skTitle"></h2>
+      <p class="desc" id="skDesc"></p>
+      <div class="fcard" id="skF" role="button" tabindex="0" aria-label="Fórmula-chave. Toque para alternar com um exemplo resolvido"><span class="ftag" id="skFt">Fórmula-chave</span><div id="skFm"></div><span class="fhint" id="skFh"></span></div>
+    </div>
+    <div class="acts">
+      <div class="skart" id="skArt" aria-hidden="true"></div>
+      <button class="btn-go" id="bStart">Começar 10 questões</button>
+      <button class="btn-sec" id="bConcept">Ver o conceito antes</button>
+      <p class="note" id="bankNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="quiz" class="hidden"><div class="wrap">
+  <div class="qtop">
+    <div><span class="code" id="qCode"></span> <h2 id="qTitle" style="display:inline"></h2></div>
+    <div class="tools"><button id="qConcept">Conceito</button><button id="qExit">Sair</button></div>
+  </div>
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="qmeta"><span id="qCount">Questão 1 de 10</span><span class="streak" id="qStreak" hidden></span><span>XP nesta missão: <b id="qXp">0</b> <span id="qPop"></span></span></div>
+  <div class="card" id="qCard"><div class="wm" id="qWm" aria-hidden="true"></div>
+    <span class="diff" id="qDiff"></span>
+    <div class="qe" id="qE"></div>
+    <div id="qFig"></div>
+    <div class="opts" id="qOpts"></div>
+    <form class="numf hidden" id="qNum" autocomplete="off"><label class="hidden" for="qIn">Sua resposta</label><input id="qIn" inputmode="decimal" placeholder="Digite sua resposta (use vírgula para decimais)"><button type="submit">Verificar</button></form>
+    <p class="qerr" id="qErr" aria-live="polite"></p>
+    <div class="fb hidden" id="fb" aria-live="polite">
+      <div class="fbm" id="fbM" aria-hidden="true"></div>
+      <h3 id="fbT"></h3>
+      <div class="ans" id="fbA"></div>
+      <ol id="fbS"></ol>
+      <button class="next" id="bNext">Próxima questão</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="res" class="hidden res"><div class="wrap">
+  <div class="resg">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="none" stroke="var(--line)" stroke-width="20"/><circle id="ringArc" cx="100" cy="100" r="82" fill="none" stroke="var(--ok)" stroke-width="20" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="515.2" stroke-dashoffset="515.2" style="transition:stroke-dashoffset 1s"/><text id="ringTxt" x="100" y="112" text-anchor="middle" font-family="Fredoka, Nunito, system-ui, sans-serif" font-weight="700" font-size="46" fill="currentColor"></text></svg>
+    <div>
+      <div class="rmasc" id="rM" aria-hidden="true"></div>
+      <span class="code" id="rCode"></span>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0;color:var(--mut);font-weight:700"></p>
+      <div class="stats">
+        <div class="stat"><b id="rXp">0</b><span>XP ganhos</span></div>
+        <div class="stat"><b id="rStreak">0</b><span>maior sequência de acertos</span></div>
+        <div class="stat"><b id="rLvl">1</b><span id="rLvlN">nível</span></div>
+      </div>
+      <div class="racts">
+        <button class="btn-go" id="rAgain">Nova lista de 10</button>
+        <button class="btn-sec" id="rHome">Voltar às missões</button>
+      </div>
+    </div>
+  </div>
+  <div class="review" id="rReview"></div>
+</div></section>
+
+<section class="prog" id="progSec"><div class="wrap">
+  <h2>Meu progresso por habilidade</h2>
+  <p class="note" id="progNote">Percentual de acertos em cada habilidade da BNCC. Toque em uma linha para abrir a missão.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+</main>
+
+<!-- ============ PAINEL DO PROFESSOR ============ -->
+<section id="telaProf" class="hidden prof"><div class="wrap">
+  <h2 class="ptitle">Painel do professor</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="pNotas">Notas das turmas</button>
+    <button role="tab" aria-selected="false" data-t="pTurmas">Turmas (Classroom)</button>
+    <button role="tab" aria-selected="false" data-t="pQuest">Questões e desafios</button>
+  </div>
+
+  <div class="tabp" id="pNotas">
+    <div class="mrow"><label class="fld grow">Turma<select id="nTurma"></select></label><div class="fld"><span>&nbsp;</span><button class="btn-sec" id="nCsv" type="button">Baixar CSV para a planilha</button></div></div>
+    <div class="dbchips" id="nSum"></div>
+    <div class="scroll"><table class="dbt" id="nTab"><thead id="nHead"></thead><tbody id="nBody"></tbody></table></div>
+    <p class="note" id="nMsg"></p>
+  </div>
+
+  <div class="tabp hidden" id="pTurmas">
+    <p class="note">Traga os alunos do Google Classroom: na turma, abra <b>Notas</b> → ⚙ → <b>Baixar notas</b> (CSV). O arquivo traz o e-mail de cada aluno, que é o que liga o aluno à turma quando ele entra com Google. Também aceita linhas no formato <code>Nome; email@escola</code>.</p>
+    <div class="mrow">
+      <label class="fld grow">Nome da turma<input id="tNome" placeholder="Ex.: 7º ano A"></label>
+      <label class="fld">Série<select id="tAno"><option value="6">6º ano</option><option value="7">7º ano</option><option value="8">8º ano</option><option value="9">9º ano</option></select></label>
+      <label class="fld grow">Link da turma no Classroom (opcional)<input id="tLink" type="url" placeholder="https://classroom.google.com/c/..."></label>
+    </div>
+    <label class="fld" for="tTx">Alunos</label>
+    <textarea id="tTx" placeholder="Cole o CSV do Classroom ou: Ana Souza; ana.souza@escola.edu.br"></textarea>
+    <div class="row"><button class="btn-sec" id="tFB" type="button">Abrir CSV do Classroom</button><input type="file" id="tF" accept=".csv,.txt,text/csv,text/plain" hidden><button class="btn-go" id="tSave" type="button">Salvar turma</button><span class="note" id="tPrevN"></span></div>
+    <div class="tprev" id="tPrev"></div>
+    <p class="note pmsg" id="tMsg" aria-live="polite"></p>
+    <div class="tgrid" id="tList"></div>
+  </div>
+
+  <div class="tabp hidden" id="pQuest">
+    <div class="mrow">
+      <label class="fld grow">Habilidade BNCC<select id="qSk"></select></label>
+      <label class="fld">Quantidade<select id="qN"><option>5</option><option selected>10</option><option>15</option></select></label>
+      <label class="fld">Tipo<select id="qT"><option value="mix">Misto</option><option value="mc">Só múltipla escolha</option><option value="num">Só numéricas</option></select></label>
+      <label class="fld">Nível<select id="qD"><option value="mix">Crescente</option><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></label>
+    </div>
+    <label class="fld" for="qTx">Meu conteúdo (aula, resumo ou lista que você está trabalhando)</label>
+    <textarea id="qTx" placeholder="Cole aqui o conteúdo. A IA cria questões fiéis a ele; você revisa antes de salvar."></textarea>
+    <label class="chk"><input type="checkbox" id="qConc" checked> Salvar também o resumo como conceito da habilidade</label>
+    <div class="row"><button class="btn-ai" id="qGo" type="button">Gerar questões com IA</button><button class="btn-sec" id="qAdd" type="button">+ Questão manual</button></div>
+    <p class="note pmsg" id="qMsg" aria-live="polite"></p>
+    <div id="rev" class="hidden"><h3 class="h3p">Revisão · <span id="revN"></span></h3><div id="revList"></div>
+      <div class="row"><button class="btn-go" id="revSave" type="button">Salvar selecionadas no banco</button></div></div>
+    <h3 class="h3p">Banco desta habilidade <span class="note" id="bkN"></span></h3>
+    <div class="scroll"><table class="dbt"><thead><tr><th>Enunciado</th><th>Tipo</th><th>Nível</th><th>Resposta</th><th>Ativa</th><th></th></tr></thead><tbody id="bkRows"></tbody></table></div>
+  </div>
+</div></section>
+
+<!-- ============ GAVETA DO CONCEITO ============ -->
+<div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="drawer">
+    <div class="dh"><span class="code" id="dCode"></span><button class="close" id="dClose">Fechar</button></div>
+    <h2 id="dTitle"></h2>
+    <div id="dTh"></div>
+    <div id="dVis"></div>
+    <div class="formula" id="dF"></div>
+    <div class="ex"><h4>Exemplo resolvido</h4><div id="dExQ"></div><button id="dExB">Mostrar resolução</button><ol id="dExS" class="hidden"></ol></div>
+    <div class="tips"><h4>Dicas práticas</h4><ul id="dTips"></ul></div>
+    <div id="dExtra"></div>
+  </div>
+</div>
+<div class="ov hidden" id="ovL" style="justify-content:center;align-items:center" role="dialog" aria-modal="true" aria-labelledby="lT">
+  <div class="load"><h3 id="lT" style="font-size:22px">A IA está criando as questões</h3><div class="dots"><i></i><i></i><i></i></div><p class="note" id="lMsg"></p></div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="js/ilustracoes.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
